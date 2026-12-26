@@ -1,18 +1,17 @@
 const $ = selector => document.querySelector(selector)
 const services = [
-  ['Детейлинг','экстерьера',3500,0,'Глубокая очистка кузова, полировка и защита покрытия. Перед записью уточните, какие работы нужны вашему автомобилю.'],
-  ['Детейлинг','интерьера',3500,1,'Очистка и восстановление кожи, пластика и текстиля в салоне. Уточните, какие поверхности требуют особого внимания.'],
+  ['Бронирование','кузова',null,5,'Защитная плёнка помогает уберечь лак от сколов и царапин. Для расчёта укажите модель автомобиля и детали, которые хотите защитить.'],
   ['Полировка','кузова',10000,2,'Убираем мелкие царапины и потёртости, возвращаем блеск лаку. Степень полировки зависит от состояния кузова.'],
   ['Химчистка','салона',5000,3,'Чистка поверхностей салона от загрязнений. Укажите, нужна ли обработка всего салона или отдельных элементов.'],
+  ['Детейлинг','экстерьера',3500,0,'Глубокая очистка кузова, полировка и защита покрытия. Перед записью уточните, какие работы нужны вашему автомобилю.'],
+  ['Детейлинг','интерьера',3500,1,'Очистка и восстановление кожи, пластика и текстиля в салоне. Уточните, какие поверхности требуют особого внимания.'],
   ['Тонирование','стёкол',1800,4,'Для расчёта укажите модель автомобиля и какие стёкла хотите затонировать.'],
-  ['Оклейка','автомобиля',3000,5,'Плёнка для отдельных деталей или всего кузова. Укажите, какие зоны хотите защитить.'],
   ['Керамическое','покрытие',9900,6,'Защитное покрытие для кузова. Спросите мастера, потребуется ли предварительная полировка.'],
   ['Детейлинг','двигателя',3000,7,'Мойка подкапотного пространства. Перед записью уточните у мастера, как подготовить автомобиль.'],
   ['Покраска','кожи',1000,8,'Восстановление цвета кожаных элементов салона. К сообщению можно приложить фотографию повреждения.'],
   ['Удаление','вмятин',1500,9,'Выправление вмятин без покраски. Приложите фото детали с нескольких ракурсов, чтобы мастер оценил повреждение.']
 ]
-const money = n => 'от '+n.toLocaleString('ru-RU')+' ₽'
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const money = n => n===null?'По запросу':'от '+n.toLocaleString('ru-RU')+' ₽'
 const header = $('header'), menu = $('#menu'), select = $('#service'), dlg = $('dialog')
 function navigation(open){
   header.classList.toggle('open',open)
@@ -43,13 +42,13 @@ services.forEach(([first,second,cost,i,desc],index)=>{
   setPhoto(card.firstElementChild,i)
   $('#cards').append(card)
   reveal.observe(card)
-  select.add(new Option(name+' — '+money(cost),name))
+  select.add(new Option(name,name))
   card.onclick=()=>{
     setPhoto(dlg.querySelector('.photo'),i)
     $('#detail').textContent=name
     $('.desc p').textContent=desc
     $('.desc strong').textContent=money(cost)
-    $('.desc a').onclick=()=>{select.value=name;compose();dlg.close()}
+    $('.desc a').onclick=()=>{select.value=name;changeService();dlg.close()}
     dlg.showModal()
   }
 })
@@ -62,22 +61,31 @@ $('#more').onclick=function(){
   const cards=document.querySelectorAll('.card')
   cards.forEach((card,i)=>card.hidden=i>=4&&!expand)
   const destination=expand?cards[4]:$('#services')
+  if(expand) destination.focus({preventScroll:true})
   destination.scrollIntoView({block:'start'})
 }
-function compose(){
-  const car=$('#car').value.trim()
-  $('#msg').value='Здравствуйте! '+(select.value?'Хочу записаться на услугу «'+select.value+'».':'Помогите подобрать услугу.')+(car?' Автомобиль — '+car+'.':'')+' Подскажите, пожалуйста, стоимость и ближайшее свободное время.'
-  $('.feedback').textContent=''
+const msg=$('#msg'),feedback=$('.feedback')
+let intro=''
+function changeService(){
+ const next=select.value?'Здравствуйте! Хочу записаться на услугу «'+select.value+'».':'Здравствуйте! Помогите, пожалуйста, подобрать услугу.'
+ const rest=intro&&msg.value.startsWith(intro)?msg.value.slice(intro.length).trim():msg.value.trim()
+ msg.value=next+'\n\n'+(rest||'Подскажите стоимость и ближайшее свободное время.')
+ intro=next
+ feedback.textContent=''
 }
-compose()
-$('#order').oninput=compose
-$('#order').onsubmit=e=>e.preventDefault()
-$('#copy').onclick=async()=>{
-  const msg=$('#msg')
-  let ok=false
-  try{await navigator.clipboard.writeText(msg.value);ok=true}
-  catch{msg.focus();msg.select();try{ok=document.execCommand('copy')}catch{}}
-  $('.feedback').textContent=ok?'Скопировано. Вставьте текст в диалог с группой VK.':'Выделите и скопируйте текст вручную.'
+select.onchange=changeService
+msg.oninput=()=>feedback.textContent=''
+changeService()
+$('#order').onsubmit=async e=>{
+ e.preventDefault()
+ const text=msg.value.trim()
+ if(!text){msg.focus();feedback.textContent='Введите текст сообщения.';return}
+ let ok=false
+ try{await navigator.clipboard.writeText(text);ok=true}
+ catch{msg.focus();msg.select();try{ok=document.execCommand('copy')}catch{}}
+ if(!ok){feedback.textContent='Скопируйте текст вручную и нажмите «Открыть чат».';return}
+ feedback.textContent='Текст скопирован. Вставьте его в чат и отправьте.'
+ window.location.assign($('#vkDirect').href)
 }
 $('#map').onclick=function(){
   const frame=document.createElement('iframe')
@@ -107,29 +115,8 @@ document.querySelectorAll('button[data-doc]').forEach(btn=>{
 })
 legal.querySelector('button').onclick=()=>legal.close()
 legal.onclick=e=>{if(e.target===legal)legal.close()}
-const scene=$('.motion'),glow=$('.glow'),hero=$('.hero')
-let raf=0, x=0,y=0,tx=0,ty=0,zoom=1
-function paint(){
-  raf=0
-  const top=window.scrollY
-  header.classList.toggle('solid',top>28)
-  if(motion.matches||top>hero.offsetHeight){scene.style.removeProperty('--zoom');glow.style.opacity=0;return}
-  const target=1+Math.min(.063,top*.0001)
-  zoom+=(target-zoom)*.18
-  x+=(tx-x)*.1;y+=(ty-y)*.1
-  scene.style.setProperty('--zoom',zoom)
-  glow.style.transform='translate3d('+x+'px,'+y+'px,0)'
-  if(Math.abs(tx-x)+Math.abs(ty-y)>0.4||Math.abs(target-zoom)>.0001)requestPaint()
+function syncHeader(){
+  header.classList.toggle('solid',window.scrollY>28)
 }
-function requestPaint(){if(!raf)raf=requestAnimationFrame(paint)}
-hero.onpointermove=e=>{
-  if(e.pointerType!=='mouse'||motion.matches)return
-  tx=(e.clientX/innerWidth-.5)*innerWidth*.68+innerWidth*.16
-  ty=(e.clientY+scrollY-hero.offsetHeight/2)*.6
-  glow.style.opacity=.7
-  requestPaint()
-}
-hero.onpointerleave=()=>glow.style.opacity=0
-addEventListener('scroll',requestPaint,{passive:true})
-motion.onchange=requestPaint
-paint()
+addEventListener('scroll',syncHeader,{passive:true})
+syncHeader()
