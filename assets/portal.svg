@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700">
+<defs>
+ <filter id="spill" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="29"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="floor" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10 3"/></filter>
+ <path id="led" d="M78 492V233L209 112H482 M518 112H791L922 233V492"/>
+ <linearGradient id="mirror" x2="0" y2="1">
+  <stop stop-color="#d3e6ff" stop-opacity=".52"/><stop offset="1" stop-color="#abbacb" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g fill="none" stroke="#c5daed">
+ <use href="#led" stroke-width="43" opacity=".23" filter="url(#spill)"/>
+ <use href="#led" stroke="#050709" stroke-width="19"/>
+ <use href="#led" stroke-width="13" filter="url(#glow)" opacity=".62"/>
+ <use href="#led" stroke="#fff" stroke-width="8"/>
+ <path d="M77 508v187M923 508v187" stroke="url(#mirror)" stroke-width="24" filter="url(#floor)"/>
+ <path d="M85 507H915" stroke-width="2" opacity=".12"/>
+ <path d="M80 506H275M725 506H920" stroke="#96ff63" stroke-width="6" filter="url(#glow)" opacity=".6"/>
+ <path d="M80 506H275M725 506H920" stroke="#acff85" stroke-width="3"/>
+</g></svg>
