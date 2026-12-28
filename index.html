@@ -2,13 +2,34 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; frame-src https://yandex.ru/map-widget/; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080909">
 <meta name="robots" content="noindex,nofollow">
-<title>Sigma Detailing — детейлинг в Костроме</title>
+<title>Sigma Detailing — детейлинг-центр в Костроме</title>
+<meta property="og:url" content="https://fluxwst.github.io/sigma-preview/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Sigma Detailing">
+<meta property="og:title" content="Sigma Detailing — детейлинг-центр в Костроме">
+<meta property="og:description" content="Бронирование кузова защитной плёнкой, полировка и химчистка салона. Услуги, цены и запись в Костроме.">
+<meta property="og:image" content="https://fluxwst.github.io/sigma-preview/sigma-preview-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigma Detailing — премиальный детейлинг в Костроме">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sigma Detailing — детейлинг-центр в Костроме">
+<meta name="twitter:description" content="Бронирование кузова защитной плёнкой, полировка и химчистка салона. Услуги, цены и запись в Костроме.">
+<meta name="twitter:image" content="https://fluxwst.github.io/sigma-preview/sigma-preview-v1.jpg">
+<meta name="twitter:image:alt" content="Sigma Detailing — премиальный детейлинг в Костроме">
+<link rel="preload" as="image" href="assets/care.jpg">
+<link rel="preload" as="image" href="assets/finish.jpg" fetchpriority="low">
 <meta name="description" content="Бронирование кузова защитной плёнкой, полировка и химчистка салона в Костроме. Цены и запись в Sigma Detailing на Индустриальной, 34.">
-<link rel="stylesheet" href="style.css?v=2612">
-<script defer src="site.js?v=2612"></script>
+<link rel="stylesheet" href="style.css?v=2712c">
+<script defer src="site.js?v=2712c"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,9 +43,9 @@
 </svg>
 <header>
 <div class="wrap bar">
-<a class="brand" href="#top" aria-label="Sigma Detailing — наверх"><img src="assets/sigma-original.png" alt="Sigma Детейлинг центр"></a>
+<a class="brand" href="#top" aria-label="Sigma Detailing — наверх"><img src="assets/sigma-original.png" alt="Sigma — детейлинг-центр"></a>
 <nav id="nav" aria-label="Разделы сайта">
-<a href="#services">Услуги и цены</a><a href="#work">Наши работы</a><a href="#about">О студии</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a>
+<a href="#services">Услуги и цены</a><a href="#work">Наши работы</a><a href="#about">О центре</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a>
 </nav>
 <a class="tel" href="tel:+79103747254" aria-label="Позвонить +7 910 374-72-54"><svg><use href="#phone"/></svg><span>+7 (910) 374-72-54</span></a>
 <button id="menu" aria-expanded="false" aria-label="Меню" aria-controls="nav"><i></i><i></i></button>
@@ -34,10 +55,10 @@
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="copy">
-<div class="eyebrow"><b></b>SIGMA DETAILING</div>
-<h1>Детейлинг<br><em>в Костроме</em></h1>
-<p>Бронирование защитной плёнкой, полировка кузова и химчистка салона.</p>
-<div class="actions"><a class="btn green" href="#booking">Записаться <svg><use href="#arrow"/></svg></a><a class="btn glass" href="#services">Услуги и цены</a></div>
+<div class="eyebrow"><b></b>Детейлинг-центр в Костроме</div>
+<h1>Бронирование<br><em>кузова плёнкой</em></h1>
+<p>Защищаем кузов от сколов и царапин. Полируем лак и делаем химчистку салона.</p>
+<div class="actions"><a class="btn green" id="filmQuote" href="#booking">Узнать цену <svg><use href="#arrow"/></svg></a><a class="btn glass" href="#services">Услуги и цены</a></div>
 </div>
 <div class="scene" aria-hidden="true">
   <div class="tunnel">
@@ -55,15 +76,28 @@
 </section>
 <section class="wrap block" id="services">
 <div class="heading"><h2>Услуги <em>и цены</em></h2><p>Цены ориентировочные. Мастер уточнит стоимость по модели автомобиля и объёму работ.</p></div>
+<template id="serviceCard"><span class="photo"></span><strong><span></span></strong><span class="cost"><span class="round"><svg><use href="#arrow"/></svg></span></span></template>
 <div class="cards" id="cards"></div>
 <div class="more"><button class="btn glass" id="more" aria-expanded="false" aria-controls="cards">Все услуги (10)<svg><use href="#down"/></svg></button><a class="textlink" href="https://yandex.ru/maps/org/sigma_detailing/207083487416/prices/" target="_blank" rel="noopener noreferrer">Прайс на Яндекс Картах <svg><use href="#arrow"/></svg></a></div>
 </section>
 <section id="work" class="wrap block">
 <div class="heading"><h2>Наши <em>работы</em></h2><a class="textlink" href="https://vk.ru/sigma_detailing44" target="_blank" rel="noopener noreferrer">Смотреть во ВКонтакте <svg><use href="#arrow"/></svg></a></div>
-<div class="projects">
+<div class="projects" id="examples" role="region" aria-label="Примеры работ" tabindex="0">
 <article>
-<h3>Восстановление фар</h3>
-<div class="compare">
+<h3>Бронирование Mazda CX-5</h3>
+<img class="film-result" src="assets/mazda-film.jpg" width="900" height="450" loading="lazy" alt="Красная Mazda CX-5 после оклейки кузова защитной плёнкой">
+</article>
+<article>
+<h3>Оклейка бронеплёнкой</h3>
+<img class="film-result" src="assets/white-film.jpg" width="900" height="450" loading="lazy" alt="Белый кроссовер после оклейки защитной плёнкой">
+</article>
+<article>
+<div class="angle"><h3>Фары Toyota</h3><button type="button" id="angle" aria-controls="lampsDetail lampsWide">Общий план</button></div>
+<div class="compare wide" id="lampsWide" hidden>
+<div><img loading="lazy" src="assets/toyota-before.jpg" width="900" height="226" alt="Обе фары Toyota до восстановления"><strong>До</strong></div>
+<div><img loading="lazy" src="assets/toyota-after.jpg" width="900" height="226" alt="Фары Toyota после восстановления"><strong>После</strong></div>
+</div>
+<div class="compare" id="lampsDetail">
 <div><img loading="lazy" src="assets/lamp-before.jpg" width="300" height="300" alt="Помутневшая фара Toyota"><strong>До</strong></div>
 <div><img loading="lazy" src="assets/lamp-after.jpg" width="280" height="280" alt="Прозрачная фара после восстановления"><strong>После</strong></div>
 </div>
@@ -76,19 +110,24 @@
 </div>
 </article>
 </div>
+<div class="gallery-controls" hidden>
+<button type="button" class="round" aria-label="Предыдущая работа" aria-controls="examples"><svg aria-hidden="true"><use href="#down"/></svg></button>
+<span role="status" aria-atomic="true"></span>
+<button type="button" class="round" aria-label="Следующая работа" aria-controls="examples"><svg aria-hidden="true"><use href="#down"/></svg></button>
+</div>
 </section>
-<section id="about" class="wrap block split"><div><h2>О <em>студии</em></h2>
-<p class="large">Студии Sigma Detailing один год. Наши мастера занимаются детейлингом больше семи лет.</p>
+<section id="about" class="wrap block split"><div><h2>О <em>центре</em></h2>
+<p class="large">Детейлинг-центр Sigma работает в Костроме один год. Опыт наших мастеров — больше семи лет.</p>
 </div><div>
-<p>Защищаем кузов плёнкой, полируем лак и восстанавливаем салон. Подбираем объём работ с учётом состояния автомобиля.</p>
+<p>Оклеиваем кузов защитной плёнкой, полируем лак и делаем химчистку салона. Также восстанавливаем фары, красим кожу и удаляем вмятины без покраски.</p>
 <p>Даём гарантию на работы. Срок и условия зависят от услуги. Уточните их у мастера перед записью.</p>
 <a class="textlink" href="#contact">Как нас найти <svg><use href="#arrow"/></svg></a></div>
 </section>
 <section class="wrap block" id="reviews"><div class="heading"><h2>Отзывы <em>клиентов</em></h2><a class="textlink" href="https://yandex.ru/maps/org/sigma_detailing/207083487416/reviews/" target="_blank" rel="noopener noreferrer">Все отзывы на Яндекс Картах <svg><use href="#arrow"/></svg></a></div>
 <div class="quotes">
 <figure><figcaption>Сергей Лебедев <small>Mazda CX-5</small></figcaption><blockquote>«Задача была выполнена на высшем уровне и в срок, как и договаривались».</blockquote></figure>
-<figure><figcaption>Анастасия Викторовна <small>Очистка стекла</small></figcaption><blockquote>«Стекло идеально чистое, без разводов».</blockquote></figure>
-<figure><figcaption>Евгений Гусев <small>Антидождь</small></figcaption><blockquote>«Результат реально заметен!»</blockquote></figure>
+<figure><figcaption>Kat <small>Полировка и керамика</small></figcaption><blockquote>«Забирала машину и была в полнейшем шоке, цвет стал максимально насыщенный) Машина значительно посвежела))»</blockquote></figure>
+<figure><figcaption>Лисса С. <small>Химчистка Mazda CX-5</small></figcaption><blockquote>«Салон так тщательно не чистили со дня покупки машины в 2015 году».</blockquote></figure>
 </div></section>
 <section class="wrap block promo">
 <h2><span>−10%</span> При первом посещении</h2>
@@ -98,11 +137,11 @@
 <div><h2>Запись<br><em>на детейлинг</em></h2>
 <p>Выберите услугу и дополните сообщение. Нажмите «Скопировать и открыть ВК», затем вставьте текст в чат с Арсением и отправьте. Время визита согласуйте в переписке.</p>
 <a class="tel" href="tel:+79103747254"><svg><use href="#phone"/></svg>+7 (910) 374-72-54</a></div>
-<form id="order">
+<form id="order" autocomplete="off">
 <label for="service">Услуга</label>
 <select id="service"><option value="">Нужна консультация</option></select>
 <label for="msg">Сообщение мастеру</label>
-<textarea id="msg" rows="6" maxlength="1200" required></textarea>
+<textarea id="msg" spellcheck="false" rows="6" maxlength="1200" required></textarea>
 <button type="submit" id="vkSend" class="btn green">Скопировать и открыть ВК <svg><use href="#arrow"/></svg></button>
 <div class="feedback" role="status" aria-live="polite"></div>
 <div class="form-links"><button type="button" data-doc="privacy">Обработка данных</button><a id="vkDirect" href="https://vk.me/arsenij.klyukin" target="_blank" rel="noopener noreferrer">Открыть чат <svg><use href="#arrow"/></svg></a></div>
@@ -113,7 +152,7 @@
 <p class="large">Кострома, ул. Индустриальная, 34</p><p>Пн–Сб с 09:00 до 19:00<br>Воскресенье — выходной</p>
 <a class="tel" href="tel:+79103747254"><svg><use href="#phone"/></svg>+7 (910) 374-72-54</a>
 <div class="actions"><a class="btn green" href="https://yandex.ru/maps/org/sigma_detailing/207083487416/" target="_blank" rel="noopener noreferrer">Открыть на карте <svg><use href="#arrow"/></svg></a><a class="textlink" href="https://vk.ru/sigma_detailing44" target="_blank" rel="noopener noreferrer">ВКонтакте <svg><use href="#arrow"/></svg></a></div></div>
-<div class="map"><div id="mapIntro"><p class="notice">При загрузке карты Яндекс получит ваш IP-адрес и сведения о браузере и может использовать cookie. <button data-doc="cookies">Подробнее о cookie</button></p><button class="btn glass" id="map">Разрешить и загрузить карту <svg><use href="#arrow"/></svg></button></div><button class="unload" hidden>Отключить карту</button></div>
+<div class="map"><iframe loading="lazy" title="Sigma Detailing на Яндекс Картах" referrerpolicy="no-referrer" src="https://yandex.ru/map-widget/v1/org/sigma_detailing/207083487416/?z=16"></iframe></div>
 </section></main>
 <div class="wrap docs" role="navigation" aria-label="Правовая информация">
 <button data-doc="privacy">Политика конфиденциальности</button>
@@ -124,7 +163,7 @@
 <footer class="wrap"><a href="#top" class="brand" aria-label="Наверх"><img loading="lazy" src="assets/sigma-original.png" alt="Sigma"></a><span>© Sigma Detailing</span><a class="round" href="#top" aria-label="Вернуться наверх"><svg><use href="#down"/></svg></a></footer>
 <dialog aria-labelledby="detail"><button aria-label="Закрыть" class="round close"><svg><use href="#x"/></svg></button><div class="photo"></div><div class="desc"><h3 id="detail"></h3><p></p><strong></strong><a href="#booking" class="btn green">Записаться <svg><use href="#arrow"/></svg></a></div></dialog>
 <dialog id="legal" aria-labelledby="docTitle">
-<div class="docTop"><strong>Документы студии</strong><button class="round" aria-label="Закрыть документ" autofocus><svg><use href="#x"/></svg></button></div>
+<div class="docTop"><strong>Документы центра</strong><button class="round" aria-label="Закрыть документ" autofocus><svg><use href="#x"/></svg></button></div>
 <article></article>
 </dialog>
 <template id="operator">
@@ -138,7 +177,7 @@
 <h4>Стоимость и гарантия</h4>
 <p>В каталоге указаны ориентировочные начальные цены в рублях. Стоимость зависит от автомобиля и объёма работ. Согласуйте с мастером перечень услуг, итоговую цену, применение скидки и сроки до начала работ. Срок и условия гарантии зависят от услуги. Изображения в каталоге иллюстрируют виды работ.</p>
 <h4>Запись и оплата</h4>
-<p>Отправьте сообщение Арсению во ВКонтакте или позвоните. Копирование текста и открытие чата не бронируют время. Время визита подтверждает мастер. Для переноса или отмены свяжитесь со студией. Сайт не принимает оплату.</p>
+<p>Отправьте сообщение Арсению во ВКонтакте или позвоните. Копирование текста и открытие чата не бронируют время. Время визита подтверждает мастер. Для переноса или отмены свяжитесь с центром. Сайт не принимает оплату.</p>
 <h4>Обращения</h4>
 <p>Вопросы и претензии можно направить исполнителю по контактам выше. Права потребителей по законодательству РФ сохраняются. При переходе в сторонний сервис действуют его условия.</p>
 </template>
@@ -154,16 +193,16 @@
 <p>Оператор вручную и с помощью электронных средств собирает, записывает, систематизирует, хранит, уточняет, извлекает, использует, блокирует, удаляет и уничтожает сведения. Срок обработки для консультации ограничен её завершением или отзывом согласия, для заказа — согласованием и исполнением обязательств.</p>
 <p>После достижения цели или получения отзыва, если данные больше не нужны и нет другого законного основания, оператор прекращает обработку и уничтожает данные в срок до 30 дней. Документы, которые требуется хранить по закону, сохраняются в течение установленного законом срока.</p>
 <h4>Технические данные и защита</h4>
-<p>Для показа страницы сервер размещения получает IP-адрес посетителя, время и параметры запроса. На странице нет счётчиков посещений, рекламных пикселей и сторонних шрифтов. Карта загружается только по команде посетителя. Ссылки на чаты не содержат текста обращения.</p>
-<p>При переходе во ВКонтакте или на Яндекс Карты эти сервисы получают технические данные и обрабатывают информацию по своим правилам. При использовании почты или чата сообщение проходит через выбранный сервис. Можно связаться со студией по телефону.</p>
+<p>Для показа страницы сервер размещения получает IP-адрес посетителя, время и параметры запроса. На странице нет счётчиков посещений, рекламных пикселей и сторонних шрифтов. При автоматической загрузке карты в разделе «Контакты» Яндекс получает IP-адрес и сведения о браузере посетителя и может использовать cookie. Ссылки на чаты не содержат текста обращения.</p>
+<p>При переходе во ВКонтакте или на Яндекс Карты эти сервисы получают технические данные и обрабатывают информацию по своим правилам. При использовании почты или чата сообщение проходит через выбранный сервис. Можно связаться с центром по телефону.</p>
 <h4>Ваши права</h4>
 <p>Вы можете запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или уничтожения при наличии оснований, отозвать согласие и обжаловать действия оператора в Роскомнадзоре или суде. Обратитесь к оператору по электронной почте или письмом по адресу выше. Укажите, к какому обращению относится запрос, чтобы оператор мог его найти.</p>
 </template>
 <template id="cookies">
 <h3>Файлы cookie и карта</h3>
-<p>В этой версии сайта нет собственных cookie, рекламных пикселей и счётчиков посещаемости. Шрифты и изображения загружаются вместе с сайтом.</p>
-<p>До нажатия кнопки «Разрешить и загрузить карту» встроенная карта отключена. При загрузке браузер обращается к Яндексу, который получает технические данные, в том числе IP-адрес и сведения о браузере, и может использовать cookie.</p>
-<p>Вы можете оставить карту выключенной и воспользоваться адресом студии. Кнопка «Отключить карту» убирает виджет. После перезагрузки страницы он снова выключен. Удалить уже установленные cookie можно в настройках браузера.</p>
+<p>В этой версии сайта нет собственных cookie, рекламных пикселей и счётчиков посещаемости. Шрифты и фотографии загружаются с сайта.</p>
+<p>Встроенная карта в разделе «Контакты» загружается автоматически. При загрузке браузер обращается к Яндексу, который получает технические данные, в том числе IP-адрес и сведения о браузере, и может использовать cookie.</p>
+<p>Ограничить использование сторонних cookie или удалить сохранённые cookie можно в настройках браузера.</p>
 <p><a href="https://yandex.ru/legal/cookies_policy/ru/" target="_blank" rel="noopener noreferrer">Политика Яндекса в отношении cookie</a></p>
 </template>
 </body>

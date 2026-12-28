@@ -38,7 +38,10 @@ services.forEach(([first,second,cost,i,desc],index)=>{
   card.className='card'
   card.hidden=index>=4
   card.setAttribute('aria-haspopup','dialog')
-  card.innerHTML='<span class="photo"></span><strong><span>'+first+'</span>'+second+'</strong><span class="cost">'+money(cost)+'<span class="round"><svg><use href="#arrow"/></svg></span></span>'
+  card.append($('#serviceCard').content.cloneNode(true))
+  card.querySelector('strong span').textContent=first
+  card.querySelector('strong').append(second)
+  card.querySelector('.cost').prepend(money(cost))
   setPhoto(card.firstElementChild,i)
   $('#cards').append(card)
   reveal.observe(card)
@@ -52,6 +55,56 @@ services.forEach(([first,second,cost,i,desc],index)=>{
     dlg.showModal()
   }
 })
+$('#filmQuote').onclick=()=>{
+  select.value='Бронирование кузова'
+  changeService()
+}
+$('#angle').onclick=function(){
+  const wide=$('#lampsWide'),detail=$('#lampsDetail')
+  wide.hidden=!wide.hidden
+  detail.hidden=!wide.hidden
+  this.textContent=wide.hidden?'Общий план':'Крупный план'
+}
+const track=$('#examples'), controls=$('.gallery-controls')
+const slides=Array.from(track.children)
+if(slides.length>1){
+  const [prev,next]=controls.querySelectorAll('button')
+  const counter=controls.querySelector('span')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const compact=matchMedia('(max-width:960px)')
+  function current(){
+    const step=slides[1].offsetLeft-slides[0].offsetLeft
+    return Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/step)))
+  }
+  function updateGallery(){
+    const index=current()
+    const label=(index+1)+' из '+slides.length
+    if(counter.textContent!==label){
+      counter.textContent=label
+      prev.disabled=index===0
+      next.disabled=index===slides.length-1
+    }
+  }
+  function moveTo(index){
+    const slide=slides[index]
+    if(slide)track.scrollTo({left:slide.offsetLeft-slides[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'})
+  }
+  prev.onclick=()=>moveTo(current()-1)
+  next.onclick=()=>moveTo(current()+1)
+  track.addEventListener('keydown',e=>{
+    if(!compact.matches||!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    moveTo(current()+(e.key==='ArrowLeft'?-1:1))
+  })
+  track.addEventListener('scroll',updateGallery,{passive:true})
+  function galleryMode(){
+    controls.hidden=!compact.matches
+    track.tabIndex=compact.matches?0:-1
+    updateGallery()
+  }
+  compact.addEventListener('change',galleryMode)
+  galleryMode()
+}
 $('.close').onclick=()=>dlg.close()
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 $('#more').onclick=function(){
@@ -85,23 +138,7 @@ $('#order').onsubmit=async e=>{
  catch{msg.focus();msg.select();try{ok=document.execCommand('copy')}catch{}}
  if(!ok){feedback.textContent='Скопируйте текст вручную и нажмите «Открыть чат».';return}
  feedback.textContent='Текст скопирован. Вставьте его в чат и отправьте.'
- window.location.assign($('#vkDirect').href)
-}
-$('#map').onclick=function(){
-  const frame=document.createElement('iframe')
-  frame.title='Sigma Detailing на Яндекс Картах'
-  frame.src='https://yandex.ru/map-widget/v1/org/sigma_detailing/207083487416/?z=16'
-  frame.referrerPolicy='no-referrer'
-  $('#mapIntro').hidden=true
-  $('.map').prepend(frame)
-  $('.unload').hidden=false
-  $('.unload').focus({preventScroll:true})
-}
-$('.unload').onclick=()=>{
-  $('.map iframe')?.remove()
-  $('.unload').hidden=true
-  $('#mapIntro').hidden=false
-  $('#map').focus({preventScroll:true})
+ window.location.assign('https://vk.me/arsenij.klyukin')
 }
 const legal=$('#legal'),article=legal.querySelector('article')
 document.querySelectorAll('button[data-doc]').forEach(btn=>{
