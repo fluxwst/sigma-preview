@@ -28,8 +28,8 @@
 <link rel="preload" as="image" href="assets/care.jpg">
 <link rel="preload" as="image" href="assets/finish.jpg" fetchpriority="low">
 <meta name="description" content="Бронирование кузова защитной плёнкой, полировка и химчистка салона в Костроме. Цены и запись в Sigma Detailing на Индустриальной, 34.">
-<link rel="stylesheet" href="style.css?v=2712c">
-<script defer src="site.js?v=2712c"></script>
+<link rel="stylesheet" href="style.css?v=2812a">
+<script defer src="site.js?v=2812a"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -82,16 +82,41 @@
 </section>
 <section id="work" class="wrap block">
 <div class="heading"><h2>Наши <em>работы</em></h2><a class="textlink" href="https://vk.ru/sigma_detailing44" target="_blank" rel="noopener noreferrer">Смотреть во ВКонтакте <svg><use href="#arrow"/></svg></a></div>
+<div class="work-filter" role="group" aria-label="Виды работ"><button type="button" aria-pressed="true" aria-controls="examples">Бронирование</button><button type="button" aria-pressed="false" aria-controls="examples">Полировка</button><button type="button" aria-pressed="false" aria-controls="examples">До и после</button></div>
 <div class="projects" id="examples" role="region" aria-label="Примеры работ" tabindex="0">
-<article>
-<h3>Бронирование Mazda CX-5</h3>
-<img class="film-result" src="assets/mazda-film.jpg" width="900" height="450" loading="lazy" alt="Красная Mazda CX-5 после оклейки кузова защитной плёнкой">
+<article data-group="0">
+<h3>Бронирование · BMW</h3>
+<img class="work-photo" src="assets/film-bmw.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Белый BMW после оклейки защитной плёнкой">
 </article>
-<article>
-<h3>Оклейка бронеплёнкой</h3>
-<img class="film-result" src="assets/white-film.jpg" width="900" height="450" loading="lazy" alt="Белый кроссовер после оклейки защитной плёнкой">
+<article data-group="0">
+<h3>Бронирование · Mazda CX-5</h3>
+<img class="work-photo" src="assets/film-mazda.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Красная Mazda CX-5 после оклейки защитной плёнкой">
 </article>
-<article>
+<article data-group="0">
+<h3>Бронирование · Kia</h3>
+<img class="work-photo" src="assets/film-kia.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Синий Kia после оклейки защитной плёнкой">
+</article>
+<article data-group="0">
+<h3>Бронирование · Белый кроссовер</h3>
+<img class="work-photo" src="assets/white-film.jpg" loading="lazy" decoding="async" width="900" height="450" alt="Белый кроссовер после оклейки защитной плёнкой">
+</article>
+<article data-group="1" hidden>
+<h3>Полировка · BMW</h3>
+<img class="work-photo" src="assets/polish-bmw.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Бордовый BMW после полировки кузова">
+</article>
+<article data-group="1" hidden>
+<h3>Полировка · Toyota</h3>
+<img class="work-photo" src="assets/polish-toyota.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Чёрная Toyota после полировки кузова">
+</article>
+<article data-group="1" hidden>
+<h3>Полировка · Mazda</h3>
+<img class="work-photo" src="assets/polish-mazda.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Серая Mazda после полировки кузова">
+</article>
+<article data-group="1" hidden>
+<h3>Полировка · Haval</h3>
+<img class="work-photo" src="assets/polish-haval.jpg" loading="lazy" decoding="async" width="1080" height="1440" alt="Чёрный Haval после полировки кузова">
+</article>
+<article data-group="2" hidden>
 <div class="angle"><h3>Фары Toyota</h3><button type="button" id="angle" aria-controls="lampsDetail lampsWide">Общий план</button></div>
 <div class="compare wide" id="lampsWide" hidden>
 <div><img loading="lazy" src="assets/toyota-before.jpg" width="900" height="226" alt="Обе фары Toyota до восстановления"><strong>До</strong></div>
@@ -102,7 +127,7 @@
 <div><img loading="lazy" src="assets/lamp-after.jpg" width="280" height="280" alt="Прозрачная фара после восстановления"><strong>После</strong></div>
 </div>
 </article>
-<article>
+<article data-group="2" hidden>
 <h3>Покраска кожи</h3>
 <div class="compare">
 <div><img loading="lazy" src="assets/seat-before.jpg" width="780" height="900" alt="Потёртости на кожаном сиденье"><strong>До</strong></div>

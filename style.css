@@ -332,7 +332,27 @@ dialog[open],.open nav{animation:appear .24s var(--ease)}
  .form-links{font-size:13px}
 }
 
-.film-result{display:block;width:100%;height:auto;border-radius:var(--radius)}
+
+#work .heading{margin-bottom:20px}
+.work-filter{display:flex;width:fit-content;margin-bottom:24px;padding:3px;border-radius:10px;background:#1b1e1e;border:1px solid var(--line)}
+.work-filter button{min-height:44px;padding:0 22px;border-radius:7px;color:#dadddd;font-weight:700;font-size:15px;transition:background-color .18s,color .18s}
+.work-filter [aria-pressed=true]{color:#091207;background:var(--acid)}
+.work-filter button:focus-visible{outline-offset:1px}
+.work-photo{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center 60%;border-radius:var(--radius)}
+.work-photo[src*="film-mazda"]{object-position:center 52%}
+.work-photo[src*="polish-toyota"]{object-position:center 66%}
+.work-photo[src*="polish-haval"]{object-position:center 61%}
+@media(max-width:960px){
+ .work-photo{aspect-ratio:1.18}
+ .work-photo[src*="white-film"]{object-fit:contain;background:#0a0b0c}
+}
+@media(max-width:560px){
+ .work-filter{width:100%;margin-bottom:20px}
+ .work-filter button{font-size:clamp(12px,3.5vw,15px);padding:0 2px;flex:auto;white-space:nowrap}
+ .projects article[data-group="0"] h3,.projects article[data-group="1"] h3{font-size:clamp(16px,4.8vw,23px)}
+}
+@media(prefers-reduced-motion:reduce){.work-filter button{transition:none}}
+
 .angle{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 #angle{min-height:44px;margin-block:-13px;font-size:14px;color:var(--acid);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #angle:focus-visible{outline-offset:-2px}

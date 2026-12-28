@@ -66,7 +66,8 @@ $('#angle').onclick=function(){
   this.textContent=wide.hidden?'Общий план':'Крупный план'
 }
 const track=$('#examples'), controls=$('.gallery-controls')
-const slides=Array.from(track.children)
+const works=Array.from(track.children)
+let slides=works.filter(item=>!item.hidden)
 if(slides.length>1){
   const [prev,next]=controls.querySelectorAll('button')
   const counter=controls.querySelector('span')
@@ -102,6 +103,15 @@ if(slides.length>1){
     track.tabIndex=compact.matches?0:-1
     updateGallery()
   }
+  const filters=document.querySelectorAll('.work-filter button')
+  filters.forEach((button,i)=>button.onclick=()=>{
+    filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+    works.forEach(item=>item.hidden=item.dataset.group!==String(i))
+    slides=works.filter(item=>!item.hidden)
+    track.scrollTo({left:0,behavior:'instant'})
+    track.setAttribute('aria-label',button.textContent)
+    galleryMode()
+  })
   compact.addEventListener('change',galleryMode)
   galleryMode()
 }
